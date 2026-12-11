@@ -28,29 +28,29 @@
     <div class="stat-card">
         <div class="stat-icon">🖼️</div>
         <h3>Total Analysis</h3>
-        <h2>Coming Soon</h2>
-        <small>AI analysis module</small>
+        <h2>{{ stats["total_analysis"] if stats is defined else 0 }}</h2>
+        <small>Images scanned with AI</small>
     </div>
 
     <div class="stat-card">
         <div class="stat-icon">⚠️</div>
         <h3>Threats Detected</h3>
-        <h2>Coming Soon</h2>
-        <small>Threat detection module</small>
+        <h2>{{ stats["threats_detected"] if stats is defined else 0 }}</h2>
+        <small>AI-generated signals found</small>
     </div>
 
     <div class="stat-card">
         <div class="stat-icon">🔐</div>
         <h3>Files Secured</h3>
-        <h2>Image Security Active</h2>
-        <small>Encryption available</small>
+        <h2>{{ stats["files_secured"] if stats is defined else 0 }}</h2>
+        <small>Encrypted files stored</small>
     </div>
 
     <div class="stat-card">
         <div class="stat-icon">📄</div>
         <h3>Reports Generated</h3>
-        <h2>Coming Soon</h2>
-        <small>Report module</small>
+        <h2>{{ stats["reports_generated"] if stats is defined else 0 }}</h2>
+        <small>Downloadable scan reports</small>
     </div>
 
 </section>
@@ -120,24 +120,65 @@
     </div>
 
     <div class="tool-card">
-    <div class="tool-icon">🧠</div>
 
-    <h2>AI Image Authenticity Scanner</h2>
+        <div class="tool-icon">🧠</div>
 
-    <p>
-        Scan images using Camera or Gallery.
-        Check AI-generated signals and inspect the regional heatmap.
-    </p>
+        <h2>AI Image Authenticity Scanner</h2>
 
-    <a href="{{ url_for('ai_scanner_page') }}" class="action-btn">
-        Start AI Scan →
-    </a>
+        <p>
+            Scan images using Camera or Gallery.
+            Check AI-generated signals and inspect the regional heatmap.
+        </p>
 
-    <span class="active-status">● AI DETECTOR</span>
-</div>
-    
+        <ul>
+            <li>✓ Capture or upload image</li>
+            <li>✓ AI-generated vs real signal score</li>
+            <li>✓ Regional heatmap &amp; report</li>
+        </ul>
+
+        <a href="{{ url_for('ai_scanner_page') }}"
+           class="action-btn">
+            Start AI Scan →
+        </a>
+
+        <span class="active-status">● ACTIVE</span>
+
+    </div>
 
 </section>
+
+
+<!-- RECENT SCANS -->
+
+<section class="new-features" style="margin-bottom: 28px;">
+
+    <div>
+        <h2>🕒 Recent AI Scans</h2>
+        <p>Your latest image authenticity checks.</p>
+    </div>
+
+    {% if recent_scans %}
+
+        <div class="coming-list" style="flex-direction: column;">
+            {% for scan in recent_scans %}
+                <span>
+                    <strong>{{ scan["filename"] }}</strong> —
+                    {{ scan["result"] }}
+                    ({{ (scan["ai_score"] * 100) | round(2) }}% AI)
+                    · {{ scan["created_at"] }}
+                </span>
+            {% endfor %}
+        </div>
+
+    {% else %}
+
+        <p style="margin-top: 12px;">No scans yet. Start an AI scan above.</p>
+
+    {% endif %}
+
+</section>
+
+
 <!-- COMING SOON -->
 
 <section class="new-features">

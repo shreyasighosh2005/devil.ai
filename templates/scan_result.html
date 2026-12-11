@@ -1,282 +1,542 @@
 
-{% extends "dashboard_base.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-{% block content %}
+    <title>EVIL.AI | Analysis Report</title>
 
-<style>
-.result-wrap {
-    max-width: 920px;
-    margin: auto;
-}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-.result-header {
-    text-align: center;
-    padding: 25px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    margin-bottom: 22px;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-.result-header h1 {
-    margin: 12px 0;
-    color: #ac6cff;
-}
+        body {
+            font-family: Arial, sans-serif;
+            background: #080d1c;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 30px;
+        }
 
-.result-header p {
-    color: var(--muted);
-    font-size: 13px;
-}
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
 
-.result-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    margin-bottom: 22px;
-}
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
 
-.result-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 23px;
-}
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #a78bfa;
+        }
 
-.result-card h3 {
-    margin-bottom: 17px;
-}
+        .subtitle {
+            color: #9ca3af;
+            margin-top: 7px;
+            font-size: 13px;
+        }
 
-.score-value {
-    font-size: 31px;
-    font-weight: bold;
-    color: #b374ff;
-    margin: 12px 0;
-}
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 19px;
+            border-radius: 9px;
+            color: white;
+            background: #6d4aff;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
 
-.score-track {
-    width: 100%;
-    height: 13px;
-    border-radius: 20px;
-    background: var(--panel2);
-    overflow: hidden;
-}
+        .btn:hover {
+            background: #8b5cf6;
+        }
 
-.score-fill {
-    height: 100%;
-    border-radius: 20px;
-}
+        .section-title {
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
 
-.heatmap-image {
-    width: 100%;
-    border-radius: 10px;
-    border: 1px solid #9149ed;
-}
+        .card {
+            background: #111a30;
+            border: 1px solid #263453;
+            border-radius: 15px;
+            padding: 23px;
+            margin-bottom: 22px;
+        }
 
-.region-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin-top: 15px;
-}
+        .result-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
 
-.region-item {
-    padding: 12px;
-    background: var(--panel2);
-    border-radius: 8px;
-    font-size: 12px;
-}
+        .result-banner h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
 
-.region-item strong {
-    display: block;
-    margin-top: 7px;
-    color: #b87aff;
-}
+        .result-text {
+            color: #a78bfa;
+            font-size: 16px;
+        }
 
-.result-disclaimer {
-    background: var(--panel2);
-    padding: 17px;
-    border-radius: 10px;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.7;
-    margin-top: 15px;
-}
+        .filename {
+            color: #9ca3af;
+            margin-top: 12px;
+            overflow-wrap: anywhere;
+        }
 
-.result-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 20px;
-}
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 22px;
+        }
 
-@media(max-width: 650px) {
-    .result-grid {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
+        .score-card {
+            padding: 23px;
+            border-radius: 14px;
+            background: #111a30;
+            border: 1px solid #263453;
+        }
+
+        .score-card h3 {
+            color: #a5b4fc;
+            margin-bottom: 15px;
+        }
+
+        .score-number {
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .ai-color {
+            color: #fb7185;
+        }
+
+        .real-color {
+            color: #34d399;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .chart-container {
+            height: 290px;
+            position: relative;
+        }
+
+        .region-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .region-table th,
+        .region-table td {
+            padding: 14px;
+            border-bottom: 1px solid #263453;
+            text-align: left;
+        }
+
+        .region-table th {
+            color: #a78bfa;
+        }
+
+        .heatmap {
+            width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+            border-radius: 12px;
+            margin-top: 15px;
+            background: #080d1c;
+        }
+
+        .note {
+            color: #9ca3af;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-top: 15px;
+        }
+
+        .actions {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        @media(max-width: 750px) {
+            body {
+                padding: 15px;
+            }
+
+            .score-grid,
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .result-banner {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body
+    data-ai-score="{{ ai_percent }}"
+    data-real-score="{{ real_percent }}"
+    data-region-scores='{{ region_scores | tojson | forceescape }}'
+>
+
+<div class="container">
+
+    <header>
+        <div>
+            <div class="logo">EVIL.AI</div>
+            <div class="subtitle">
+                AI Image Detection & Intelligence System
+            </div>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="btn">
+            ← Dashboard
+        </a>
+    </header>
 
 
-<div class="result-wrap">
+    <!-- MAIN RESULT -->
 
-    <div class="result-header">
+    <div class="card result-banner">
 
-        <div style="font-size:50px;">😈</div>
+        <div>
+            <h2>Image Analysis Report</h2>
 
-        <h1>AI Scan Completed!</h1>
+            <div class="result-text">
+                {{ result }}
+            </div>
 
-        <p>Image: {{ filename }}</p>
+            <div class="filename">
+                File: {{ filename }}
+            </div>
+        </div>
 
-        <h2>{{ result }}</h2>
+        <div>
+            <span style="color:#34d399;">
+                ● Analysis Completed
+            </span>
+        </div>
 
     </div>
 
 
-    <div class="result-grid">
+    <!-- SCORE CARDS -->
 
-        <div class="result-card">
+    <h2 class="section-title">Detection Scores</h2>
 
-            <h3>🟢 Likely Real / Human</h3>
+    <div class="score-grid">
 
-            <div class="score-value">
-                {{ real_percent }}%
-            </div>
+        <div class="score-card">
+            <h3>AI Generated Signal</h3>
 
-            <!-- Real Score Bar-->
-                <div class="score-track"
-                     class="score-fill score-fill--real" data-percent="{{real_percent | default(0)}}"> </div>
-                </div>
-
-            <p style="color:var(--muted);margin-top:12px;">
-                Complement of the detector's AI-generated score.
-            </p>
-
-        </div>
-
-
-        <div class="result-card">
-
-            <h3>🔴 AI-Generated Signal</h3>
-
-            <div class="score-value">
+            <div class="score-number ai-color">
                 {{ ai_percent }}%
             </div>
 
-            <div class="score-track">
-                <div class="score-fill"
-                class="score-fill score-fill--ai" data-percent="{{ai_percent | default(0)}}"> </div>         
-                </div>
+            <p class="note">
+                Estimated AI detector score.
+            </p>
+        </div>
+
+        <div class="score-card">
+            <h3>Likely Real Signal</h3>
+
+            <div class="score-number real-color">
+                {{ real_percent }}%
             </div>
 
-            <p style="color:var(--muted);margin-top:12px;">
-                Model-estimated AI-generated probability.
+            <p class="note">
+                Complement of the AI detector score.
             </p>
-
         </div>
 
     </div>
 
 
-    <div class="result-card">
+    <!-- CHARTS -->
 
-        <h3>🔥 AI Regional Signal Heatmap</h3>
+    <h2 class="section-title" style="margin-top:30px;">
+        Visual Analysis
+    </h2>
+
+    <div class="chart-grid">
+
+        <div class="card">
+            <h3>AI vs Real Percentage</h3>
+
+            <div class="chart-container">
+                <canvas id="resultChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Regional AI Signal</h3>
+
+            <div class="chart-container">
+                <canvas
+                    id="regionChart"
+                    data-region-scores="{{ region_scores | tojson }}"
+                ></canvas>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- REGIONAL ANALYSIS -->
+
+    <div class="card">
+
+        <h2 class="section-title">
+            Regional Analysis
+        </h2>
+
+        <table class="region-table">
+
+            <thead>
+                <tr>
+                    <th>Region</th>
+                    <th>AI Signal</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for score in region_scores %}
+
+                <tr>
+                    <td>Region {{ loop.index }}</td>
+
+                    <td>{{ score }}%</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="2">
+                        Regional analysis unavailable.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- HEATMAP -->
+
+    <div class="card">
+
+        <h2 class="section-title">
+            AI Detection Heatmap
+        </h2>
+
+        <p class="note">
+            The heatmap highlights regions associated with
+            stronger detector signals.
+        </p>
 
         <img
             src="{{ url_for('scan_heatmap', scan_id=scan_id) }}"
-            class="heatmap-image"
-            alt="AI regional signal heatmap"
+            alt="AI Detection Heatmap"
+            class="heatmap"
+            onerror="this.style.display='none';"
         >
 
-        <div class="region-list">
+    </div>
 
-            {% for score in region_scores %}
 
-                <div class="region-item">
+    <!-- DISCLAIMER -->
 
-                    Region {{ loop.index }}
+    <div class="card">
 
-                    <strong>{{ score }}% AI signal</strong>
+        <h3>Analysis Information</h3>
 
-                </div>
-
-            {% endfor %}
-
-        </div>
-
-        <p style="color:var(--muted);font-size:11px;margin-top:13px;">
-            Coloured regions show independent crop scores from the detector.
-            They are not pixel-level proof of manipulation.
+        <p class="note">
+            This report is based on the output of an AI image
+            detection model. The displayed percentages are
+            model scores, not guaranteed probabilities.
+            Results may contain false positives or false
+            negatives and should not be treated as definitive
+            proof of image authenticity.
         </p>
 
     </div>
 
 
-    <div class="result-card" style="margin-top:20px;">
+    <!-- ACTION BUTTONS -->
 
-        <h3>🛡️ Security Overview</h3>
+    <div class="actions">
 
-        <p style="color:var(--muted);font-size:13px;margin-bottom:12px;">
-            Image authenticity result and separate security-check status.
-        </p>
-
-        <div class="region-list">
-
-            <div class="region-item">
-                Likely real
-                <strong>{{ real_percent }}%</strong>
-            </div>
-
-            <div class="region-item">
-                AI-generated signal
-                <strong>{{ ai_percent }}%</strong>
-            </div>
-
-            <div class="region-item">
-                Malware / virus
-                <strong>Not scanned</strong>
-            </div>
-
-            <div class="region-item">
-                File integrity
-                <strong>Not checked</strong>
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <div class="result-disclaimer">
-
-        <strong>Important:</strong>
-
-        This AI detector provides an estimated model score, not proof
-        that an image is original or fake. Editing, resizing, compression
-        and new image generators may affect the result. A low AI score
-        does not prove that an image is safe from malware.
-
-    </div>
-
-
-    <div class="result-buttons">
-
-        <a class="action-btn"
-           href="{{ url_for('download_scan_report', scan_id=scan_id) }}">
-            📄 Download Analysis Report
+        <a
+            href="{{ url_for('download_scan_report', scan_id=scan_id) }}"
+            class="btn">
+            Download Report
         </a>
 
-        <a class="action-btn"
-           href="{{ url_for('ai_scanner_page') }}">
-            🔍 Scan Another Image
-        </a>
-
-        <a class="action-btn"
-           href="{{ url_for('dashboard') }}">
-            🏠 Dashboard
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="btn">
+            Analyze Another Image
         </a>
 
     </div>
 
 </div>
 
-{% endblock %}
+
+<!-- CHART JAVASCRIPT -->
+
+<script>
+    // AI vs Real Doughnut Chart
+
+    const aiScore = Number(document.body.dataset.aiScore);
+    const realScore = Number(document.body.dataset.realScore);
+    const regionScores = document.body.dataset.regionScores
+        ? JSON.parse(document.body.dataset.regionScores)
+        : [];
+    const resultCanvas = document.getElementById("resultChart");
+
+    if (resultCanvas) {
+        new Chart(resultCanvas, {
+            type: "doughnut",
+
+            data: {
+                labels: ["AI Signal", "Real Signal"],
+
+                datasets: [{
+                    data: [aiScore, realScore],
+
+                    backgroundColor: [
+                        "#fb7185",
+                        "#34d399"
+                    ],
+
+                    borderWidth: 0
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: "#ffffff"
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+
+    // Regional Bar Chart
+
+    const regionCanvas = document.getElementById("regionChart");
+
+    if (regionCanvas) {
+        new Chart(regionCanvas, {
+            type: "bar",
+
+            data: {
+                labels: [
+                    "Top Left",
+                    "Top Right",
+                    "Bottom Left",
+                    "Bottom Right"
+                ].slice(0, regionScores.length),
+
+                datasets: [{
+                    label: "AI Signal (%)",
+
+                    data: regionScores,
+
+                    backgroundColor: [
+                        "#a78bfa",
+                        "#38bdf8",
+                        "#f472b6",
+                        "#34d399"
+                    ],
+
+                    borderRadius: 8
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+
+                        ticks: {
+                            color: "#ffffff"
+                        },
+
+                        grid: {
+                            color: "#263453"
+                        }
+                    },
+
+                    x: {
+                        ticks: {
+                            color: "#ffffff"
+                        },
+
+                        grid: {
+                            display: false
+                        }
+                    }
+                },
+
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: "#ffffff"
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+</script>
+
+</body>
+</html>

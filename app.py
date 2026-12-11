@@ -917,11 +917,6 @@ def scan_image():
     if extension not in allowed:
         flash("Please upload JPG, JPEG, PNG or WEBP.")
         return redirect(url_for("ai_scanner_page"))
-    flash(
-    "Image analysis completed successfully!",
-    "success"
-) 
-   
 
     try:
 
@@ -949,12 +944,14 @@ def scan_image():
 
         if detector is None:
             raise RuntimeError("AI Model not loaded")
-        ai_score= get_ai_score(image)
+
+        ai_score = get_ai_score(image)
         if ai_score is None:
             raise RuntimeError("Prediction failed")
         ai_score = float(ai_score)
         if not 0 <= ai_score <= 1:
             raise ValueError("Invalid prediction score")
+        real_score = 1.0 - ai_score
         
     # Decision threshold
 
@@ -1005,7 +1002,7 @@ def scan_image():
             original_name,
             result,
             ai_score,
-            ai_score,
+            real_score,
             heatmap_filename,
             datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         ))
@@ -1029,7 +1026,7 @@ def scan_image():
             report.write(f"Image: {original_name}\n")
             report.write(f"Result: {result}\n")
             report.write(f"AI-generated signal: {ai_score * 100:.2f}%\n")
-            report.write(f"Likely real score: {ai_score * 100:.2f}%\n")
+            report.write(f"Likely real score: {real_score * 100:.2f}%\n")
             report.write(
                 "Malware scan: NOT PERFORMED\n"
             )
@@ -1069,7 +1066,7 @@ def scan_image():
             filename=original_name,
             result=result,
             ai_percent=round(ai_score * 100, 2),
-            real_percent=round(ai_score * 100, 2),
+            real_percent=round(real_score * 100, 2),
             region_scores=[
                 round(score * 100, 2)
                 for score in region_scores
@@ -1077,25 +1074,17 @@ def scan_image():
             report_filename=report_filename
         )
 
-    
-    
     except Exception as error:
 
-        import traceback
+        print("\n========== AI SCANNER ERROR ==========")
+        print("Error Type:", type(error).__name__)
+        print("Error Message:", str(error))
+        traceback.print_exc()
+        print("======================================")
 
-    print("\n========== AI SCANNER ERROR ==========")
+        flash("AI Analysis Failed. Check terminal.")
 
-    print("Error Type:", type(error).__name__)
-
-    print("Error Message:", str(error))
-
-    traceback.print_exc()
-
-    print("======================================")
-
-    flash("AI Analysis Failed. Check terminal.")
-
-    return redirect(url_for("ai_scanner_page"))
+        return redirect(url_for("ai_scanner_page"))
 
 
 

@@ -3,8 +3,14 @@ venv/
 __pycache__/
 *.pyc
 .env
-database.db
 uploads/
 encrypted_files/
 analysis_results/
 reports/
+test.jpg
+tempCodeRunnerFile.py
+test_detector.py
+test_smaug.py
+database.db
+analysis_results/
+static/noise/*.gif

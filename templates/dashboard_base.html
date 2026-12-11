@@ -58,6 +58,12 @@
 
             <div class="sidebar-title">SECURITY TOOLS</div>
 
+            <a href="{{ url_for('ai_scanner_page') }}"
+               class="{{ 'active' if active_page == 'scanner' else '' }}">
+                🧠 AI Image Scanner
+                <span class="soon">AI</span>
+            </a>
+
             <a href="{{ url_for('encryption_page') }}"
                class="{{ 'active' if active_page == 'encryption' else '' }}">
                 🔐 Encryption
@@ -73,11 +79,6 @@
             <a href="{{ url_for('profile_page') }}"
                class="{{ 'active' if active_page == 'profile' else '' }}">
                 👤 Profile
-            </a>
-            <a href="{{ url_for('ai_scanner_page') }}"
-               class="{{ 'active' if active_page == 'scanner' else '' }}">
-               🧠 AI Image Scanner
-            <span class="soon">AI</span>
             </a>
 
             <a href="{{ url_for('logout') }}">
@@ -108,21 +109,26 @@
 
         <header class="topbar">
 
-            <button class="menu-button"
-                    onclick="toggleSidebar()">
+            <button type="button"
+                    class="menu-button"
+                    onclick="toggleSidebar()"
+                    aria-label="Toggle sidebar">
                 ☰
             </button>
 
             <div class="topbar-right">
 
-                <button class="theme-button"
-                        onclick="toggleTheme()">
+                <button type="button"
+                        class="theme-button"
+                        onclick="toggleTheme()"
+                        aria-label="Toggle theme">
                     ☀️ / 🌙
                 </button>
 
                 <div class="profile-menu-wrap">
 
-                    <button class="profile-trigger"
+                    <button type="button"
+                            class="profile-trigger"
                             onclick="toggleProfileMenu()">
 
                         {% if user is defined and user and user["profile_photo"] is defined and user["profile_photo"] %}
@@ -146,8 +152,8 @@
                     <div class="profile-dropdown" id="profileDropdown">
 
                         <div class="dropdown-user">
-                            <strong>{{ user["name"] }}</strong>
-                            <small>{{ user["email"] }}</small>
+                            <strong>{{ user["name"] if user is defined and user and user["name"] is defined else "User" }}</strong>
+                            <small>{{ user["email"] if user is defined and user and user["email"] is defined else "" }}</small>
                         </div>
 
                         <a href="{{ url_for('profile_page') }}">

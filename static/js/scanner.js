@@ -6,8 +6,6 @@ const previewArea = document.getElementById("previewArea");
 const imagePreview = document.getElementById("imagePreview");
 const selectedName = document.getElementById("selectedName");
 const scanButton = document.getElementById("scanButton");
-
-
 /* CAMERA START */
 
 async function startCamera() {
@@ -36,8 +34,6 @@ async function startCamera() {
     }
 
 }
-
-
 /* STOP CAMERA */
 
 function stopCamera() {
@@ -55,8 +51,6 @@ function stopCamera() {
     document.getElementById("cameraArea").hidden = true;
 
 }
-
-
 /* CAMERA CAPTURE */
 
 async function capturePhoto() {
@@ -103,27 +97,27 @@ async function capturePhoto() {
     }, "image/jpeg", 0.92);
 
 }
-
-
 /* GALLERY IMAGE SELECTION */
 
-imageInput.addEventListener("change", function() {
+if (imageInput) {
+    imageInput.addEventListener("change", function() {
 
-    if (this.files.length > 0) {
+        if (this.files.length > 0) {
 
-        const file = this.files[0];
+            const file = this.files[0];
 
-        if (!file.type.startsWith("image/")) {
-            alert("Please select an image.");
-            this.value = "";
-            return;
+            if (!file.type.startsWith("image/")) {
+                alert("Please select an image.");
+                this.value = "";
+                return;
+            }
+
+            showPreview(file);
+
         }
 
-        showPreview(file);
-
-    }
-
-});
+    });
+}
 
 
 /* IMAGE PREVIEW */
@@ -136,7 +130,7 @@ function showPreview(file) {
 
         imagePreview.src = event.target.result;
 
-        selectedName.innerText = file.name;
+        selectedName.textContent = file.name;
 
         previewArea.hidden = false;
 
@@ -148,26 +142,43 @@ function showPreview(file) {
 
 }
 
-
 /* SCAN LOADING EFFECT */
 
-document.getElementById("scanForm").addEventListener(
-    "submit",
-    function(event) {
+const scanForm = document.getElementById("scanForm");
+const scanLoader = document.getElementById("scanLoader");
 
-        if (!imageInput.files.length) {
+if (scanForm) {
+    scanForm.addEventListener(
+        "submit",
+        function(event) {
 
-            event.preventDefault();
+            if (!imageInput || !imageInput.files.length) {
 
-            alert("Please capture or select an image.");
+                event.preventDefault();
 
-            return;
+                alert("Please capture or select an image.");
+
+                return;
+
+            }
+
+            if (scanButton) {
+                scanButton.disabled = true;
+            }
+
+            if (scanLoader) {
+                scanLoader.hidden = false;
+            }
 
         }
+    );
+}
 
-        scanButton.disabled = true;
-
-        document.getElementById("scanLoader").hidden = false;
-
+window.addEventListener("pageshow", function() {
+    if (scanLoader) {
+        scanLoader.hidden = true;
     }
-);
+    if (scanButton && imageInput) {
+        scanButton.disabled = !imageInput.files.length;
+    }
+});
