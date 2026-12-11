@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Devil.AI | Encryption Complete</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <style>
+        .result-container {
+            max-width: 750px;
+            margin: 45px auto;
+            padding: 25px;
+            text-align: center;
+            background: var(--panel);
+            border: 1px solid #813aff;
+            border-radius: 18px;
+            box-shadow: 0 0 30px #792cff30;
+        }
+
+        .success-icon {
+            font-size: 65px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            50% { transform: scale(1.15); }
+        }
+
+        .noise-preview {
+            width: 100%;
+            max-width: 480px;
+            border-radius: 12px;
+            border: 2px solid #944cff;
+            margin: 22px auto;
+        }
+
+        .result-container h1 {
+            color: #a66aff;
+            margin: 15px;
+        }
+
+        .result-container p {
+            color: var(--muted);
+            margin: 12px;
+        }
+
+        .file-info {
+            padding: 15px;
+            margin: 20px 0;
+            background: var(--panel2);
+            border-radius: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .result-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="result-container">
+
+    <div class="success-icon">😈</div>
+
+    <h1>Encryption Successful!</h1>
+
+    <p>Your original image is now securely encrypted.</p>
+
+    <h3>⚡ Animated Noise Preview</h3>
+
+    <img
+        class="noise-preview"
+        src="{{ url_for('static', filename='noise/' + noise_filename) }}"
+        alt="Devil AI Noise Animation"
+    >
+
+    <p>DEVIL.AI • SECURE YOUR MEDIA</p>
+
+    <div class="file-info">
+
+        <p>🔐 Encrypted File:</p>
+
+        <strong>{{ encrypted_filename }}</strong>
+
+        <p>🎞️ Noise Preview:</p>
+
+        <strong>{{ noise_filename }}</strong>
+
+    </div>
+
+    <div class="result-buttons">
+
+        <a
+            class="action-btn"
+            href="{{ url_for('download_encrypted', filename=encrypted_filename) }}">
+            ⬇ Download .ENC
+        </a>
+
+        <a
+            class="action-btn"
+            href="{{ url_for('static', filename='noise/' + noise_filename) }}"
+            download="{{ noise_filename }}">
+            🎞 Download Noise GIF
+        </a>
+
+        <a
+            class="action-btn"
+            href="{{ url_for('dashboard') }}">
+            🏠 Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

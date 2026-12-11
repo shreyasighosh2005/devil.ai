@@ -1,0 +1,296 @@
+
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+
+<style>
+
+.records-heading {
+    padding: 24px;
+    border-radius: 18px;
+    background: linear-gradient(120deg,#17142f,#30134a,#48152c);
+    border: 1px solid #7839b7;
+    margin-bottom: 25px;
+    animation: fadeIn .6s ease;
+}
+
+.records-heading h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+}
+
+.records-heading p {
+    color: #c2b9d9;
+}
+
+.records-box {
+    background: var(--card-bg, #111329);
+    border: 1px solid #41316b;
+    border-radius: 17px;
+    padding: 22px;
+    overflow-x: auto;
+    box-shadow: 0 0 22px rgba(126,48,255,.10);
+}
+
+.records-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.records-table th {
+    background: #291746;
+    color: #e5caff;
+    padding: 15px;
+    text-align: left;
+}
+
+.records-table td {
+    padding: 14px;
+    border-bottom: 1px solid #34304d;
+    color: var(--text-color, #eee);
+}
+
+.records-table tr:hover {
+    background: rgba(132,60,255,.12);
+}
+
+.status {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.status-ai {
+    color: #ff8888;
+    background: #501b2b;
+}
+
+.status-real {
+    color: #73e9b0;
+    background: #123c31;
+}
+
+.status-secure {
+    color: #79d9ff;
+    background: #142e4b;
+}
+
+.view-btn {
+    padding: 8px 13px;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    background: linear-gradient(90deg,#7027d9,#433cbb);
+    display: inline-block;
+}
+
+.image-thumb {
+    width: 65px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 9px;
+    border: 1px solid #994cff;
+}
+
+.empty-state {
+    padding: 45px;
+    text-align: center;
+    color: #aaa;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(12px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+</style>
+
+
+{% if page_type == "analysis" %}
+
+<div class="records-heading">
+    <h1>📊 😈 Total Analysis History</h1>
+    <p>All your scanned images and AI analysis results.</p>
+</div>
+
+{% elif page_type == "threats" %}
+
+<div class="records-heading">
+    <h1>⚠️ 😈 Threat Detection Center</h1>
+    <p>Images classified with AI-generated or manipulation signals.</p>
+</div>
+
+{% elif page_type == "secured" %}
+
+<div class="records-heading">
+    <h1>🔐 😈 Secure Files Vault</h1>
+    <p>Your encrypted media files.</p>
+</div>
+
+{% elif page_type == "reports" %}
+
+<div class="records-heading">
+    <h1>📄 😈 Generated Reports</h1>
+    <p>Your saved AI analysis reports.</p>
+</div>
+
+{% endif %}
+
+
+<div class="records-box">
+
+{% if records %}
+
+<table class="records-table">
+
+<thead>
+
+{% if page_type == "analysis" or page_type == "threats" %}
+
+<tr>
+    <th>Image</th>
+    <th>File Name</th>
+    <th>Detection Result</th>
+    <th>AI Signal</th>
+    <th>Real Score</th>
+    <th>Date</th>
+</tr>
+
+{% elif page_type == "secured" %}
+
+<tr>
+    <th>File Name</th>
+    <th>Format</th>
+    <th>Security Status</th>
+    <th>Date</th>
+    <th>Action</th>
+</tr>
+
+{% elif page_type == "reports" %}
+
+<tr>
+    <th>Report ID</th>
+    <th>Report Name</th>
+    <th>Scan ID</th>
+    <th>Date</th>
+    <th>Action</th>
+</tr>
+
+{% endif %}
+
+</thead>
+
+
+<tbody>
+
+{% for item in records %}
+
+{% if page_type == "analysis" or page_type == "threats" %}
+
+<tr>
+
+    <td>
+        <img class="image-thumb"
+             src="{{ url_for('view_scanned_image', filename=item.filename) }}"
+             alt="Scanned image">
+    </td>
+
+    <td>{{ item.filename }}</td>
+
+    <td>
+        {% if item.result|lower in ['real', 'likely real', 'no threat'] %}
+            <span class="status status-real">{{ item.result }}</span>
+        {% else %}
+            <span class="status status-ai">{{ item.result }}</span>
+        {% endif %}
+    </td>
+
+    <td>{{ "%.2f"|format(item.ai_score * 100) }}%</td>
+
+    <td>{{ "%.2f"|format(item.real_score * 100) }}%</td>
+
+    <td>{{ item.created_at }}</td>
+
+</tr>
+
+{% elif page_type == "secured" %}
+
+<tr>
+
+    <td>{{ item.filename }}</td>
+
+    <td>ENC</td>
+
+    <td>
+        <span class="status status-secure">
+            🔒 ENCRYPTED
+        </span>
+    </td>
+
+    <td>{{ item.created_at }}</td>
+
+    <td>
+        <a class="view-btn"
+           href="{{ url_for('download_secure_file', filename=item.filename) }}">
+            Download
+        </a>
+    </td>
+
+</tr>
+
+{% elif page_type == "reports" %}
+
+<tr>
+
+    <td>#{{ item.id }}</td>
+
+    <td>{{ item.report_filename }}</td>
+
+    <td>#{{ item.scan_id }}</td>
+
+    <td>{{ item.created_at }}</td>
+
+    <td>
+        <a class="view-btn"
+           href="{{ url_for('download_generated_report', filename=item.report_filename) }}">
+            Download PDF
+        </a>
+    </td>
+
+</tr>
+
+{% endif %}
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% else %}
+
+<div class="empty-state">
+
+    <div style="font-size:55px;">😈</div>
+
+    <h2>No Records Found</h2>
+
+    <p>Your Devil.AI records will appear here after successful operations.</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+
+<div style="margin-top:20px;">
+    <a href="{{ url_for('dashboard') }}" class="view-btn">
+        ← Back to Dashboard
+    </a>
+</div>
+
+{% endblock %}

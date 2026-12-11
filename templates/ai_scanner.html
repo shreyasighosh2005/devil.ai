@@ -1,0 +1,159 @@
+
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/scanner.css') }}">
+
+<section class="scanner-heading">
+
+    <span class="scanner-label">DEVIL.AI INTELLIGENCE</span>
+
+    <h1>😈 AI Image Authenticity Scanner</h1>
+
+    <p>Discover AI-generated signals and inspect image regions.</p>
+
+</section>
+
+<div class="scanner-panel">
+
+    <div class="scanner-title">
+        <h2>📷 Select Your Image</h2>
+        <p>Choose camera or upload an image from your gallery.</p>
+    </div>
+
+    <div class="scan-options">
+
+        <button type="button"
+                class="scan-option"
+                onclick="startCamera()">
+
+            <span>📸</span>
+
+            <strong>Camera</strong>
+
+            <small>Capture an instant photo</small>
+
+        </button>
+
+
+        <button type="button"
+                class="scan-option"
+                onclick="document.getElementById('imageInput').click()">
+
+            <span>🖼️</span>
+
+            <strong>Photos</strong>
+
+            <small>Choose from gallery or files</small>
+
+        </button>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+
+        <div class="scan-alert {{ category }}">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+{% endwith %}
+
+
+    </div>
+
+
+    <div class="camera-area" id="cameraArea" hidden>
+
+        <video id="cameraVideo" autoplay playsinline></video>
+
+        <div class="camera-buttons">
+
+            <button type="button"
+                    class="scan-action"
+                    onclick="capturePhoto()">
+                📸 Capture Photo
+            </button>
+
+            <button type="button"
+                    class="cancel-action"
+                    onclick="stopCamera()">
+                Close Camera
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <form action="{{ url_for('scan_image') }}"
+          method="POST"
+          enctype="multipart/form-data"
+          id="scanForm">
+
+        <input
+            type="file"
+            name="image"
+            id="imageInput"
+            accept="image/jpeg,image/png,image/webp"
+            class="hidden-input"
+        >
+
+        <div class="image-preview" id="previewArea" hidden>
+
+            <img id="imagePreview" alt="Selected image preview">
+
+            <p id="selectedName"></p>
+
+        </div>
+
+        <button type="submit"
+                id="scanButton"
+                class="scan-submit"
+                disabled>
+
+            🔍 Analyze Image
+
+        </button>
+
+    </form>
+
+    <div id="scanLoader" class="scan-loader" hidden>
+
+        <div class="scanner-circle">😈</div>
+
+        <h3>Scanning Your Image...</h3>
+
+        <p>Checking AI-generated signals. Please wait.</p>
+
+    </div>
+
+</div>
+
+
+<div class="scanner-info">
+
+    <div class="info-card">
+        <span>🧠</span>
+        <h3>AI Detection</h3>
+        <p>Model-based AI-generated image scoring.</p>
+    </div>
+
+    <div class="info-card">
+        <span>🔥</span>
+        <h3>Regional Heatmap</h3>
+        <p>Highlights regions with stronger AI signals.</p>
+    </div>
+
+    <div class="info-card">
+        <span>📊</span>
+        <h3>Security Overview</h3>
+        <p>See likely-real and AI-generated scores.</p>
+    </div>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+
+{% endblock %}

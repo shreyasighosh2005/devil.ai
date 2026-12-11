@@ -1,0 +1,162 @@
+
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+
+<section class="welcome-section">
+
+    <div>
+        <span class="welcome-tag">WELCOME TO EVIL.AI</span>
+
+        <h1>
+            Welcome Back,
+            <span>{{ user["name"] }}!</span> 👋
+        </h1>
+
+        <p>Secure. Encrypt. Protect. Only with Evil.AI.</p>
+    </div>
+
+    <div class="hero-devil">😈</div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon">🖼️</div>
+        <h3>Total Analysis</h3>
+        <h2>Coming Soon</h2>
+        <small>AI analysis module</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">⚠️</div>
+        <h3>Threats Detected</h3>
+        <h2>Coming Soon</h2>
+        <small>Threat detection module</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🔐</div>
+        <h3>Files Secured</h3>
+        <h2>Image Security Active</h2>
+        <small>Encryption available</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📄</div>
+        <h3>Reports Generated</h3>
+        <h2>Coming Soon</h2>
+        <small>Report module</small>
+    </div>
+
+</section>
+
+
+<!-- IMAGE SECURITY -->
+
+<section class="section-heading">
+    <h2>🛡️ Multimedia Security Center</h2>
+    <p>Select your security operation.</p>
+</section>
+
+
+<section class="tools-grid">
+
+    <div class="tool-card encryption-card">
+
+        <div class="tool-icon">🔐</div>
+
+        <h2>Image Encryption</h2>
+
+        <p>
+            Convert your original image into a secure
+            encrypted noise file.
+        </p>
+
+        <ul>
+            <li>✓ Upload your image</li>
+            <li>✓ Set your password</li>
+            <li>✓ Download encrypted file</li>
+        </ul>
+
+        <a href="{{ url_for('encryption_page') }}"
+           class="action-btn">
+            Start Encryption →
+        </a>
+
+        <span class="active-status">● ACTIVE</span>
+
+    </div>
+
+
+    <div class="tool-card decryption-card">
+
+        <div class="tool-icon">🔓</div>
+
+        <h2>Image Decryption</h2>
+
+        <p>
+            Restore your original image with your
+            correct encryption password.
+        </p>
+
+        <ul>
+            <li>✓ Upload encrypted file</li>
+            <li>✓ Enter your password</li>
+            <li>✓ Restore original image</li>
+        </ul>
+
+        <a href="{{ url_for('decryption_page') }}"
+           class="action-btn">
+            Start Decryption →
+        </a>
+
+        <span class="active-status">● ACTIVE</span>
+
+    </div>
+
+    <div class="tool-card">
+    <div class="tool-icon">🧠</div>
+
+    <h2>AI Image Authenticity Scanner</h2>
+
+    <p>
+        Scan images using Camera or Gallery.
+        Check AI-generated signals and inspect the regional heatmap.
+    </p>
+
+    <a href="{{ url_for('ai_scanner_page') }}" class="action-btn">
+        Start AI Scan →
+    </a>
+
+    <span class="active-status">● AI DETECTOR</span>
+</div>
+    
+
+</section>
+<!-- COMING SOON -->
+
+<section class="new-features">
+
+    <div>
+        <h2>😈 New Features Coming Soon!</h2>
+        <p>
+            Powerful AI security features are under development.
+        </p>
+    </div>
+
+    <div class="coming-list">
+        <span>🧠 AI Analysis</span>
+        <span>🎭 Deepfake Detection</span>
+        <span>📊 Security Reports</span>
+        <span>🔍 Steganography</span>
+        <span>🎬 Video Security</span>
+    </div>
+
+</section>
+
+{% endblock %}

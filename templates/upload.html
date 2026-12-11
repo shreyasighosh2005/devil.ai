@@ -1,0 +1,53 @@
+
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+
+<h1 class="page-title">📤 Upload Media</h1>
+
+<p class="page-description">
+    Choose your image security operation.
+</p>
+
+<section class="tools-grid">
+
+    <div class="tool-card encryption-card">
+
+        <div class="tool-icon">🖼️</div>
+
+        <h2>Upload Image for Encryption</h2>
+
+        <p>
+            Upload an image and convert it into a
+            secure encrypted file.
+        </p>
+
+        <a href="{{ url_for('encryption_page') }}"
+           class="action-btn">
+            Choose Image →
+        </a>
+
+    </div>
+
+
+    <div class="tool-card decryption-card">
+
+        <div class="tool-icon">🔓</div>
+
+        <h2>Upload Encrypted File</h2>
+
+        <p>
+            Upload your existing encrypted file
+            to restore the original image.
+        </p>
+
+        <a href="{{ url_for('decryption_page') }}"
+           class="action-btn">
+            Choose Encrypted File →
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

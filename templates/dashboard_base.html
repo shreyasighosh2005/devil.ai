@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Evil.AI | Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+<div class="devil-watermark">😈</div>
+
+<div class="app-layout">
+
+    <!-- LEFT SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a href="{{ url_for('dashboard') }}" class="brand">
+            <div class="brand-icon">😈</div>
+
+            <div>
+                <h2>Evil<span>.AI</span></h2>
+                <small>Secure Your Media</small>
+            </div>
+        </a>
+
+        <div class="sidebar-title">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="{{ 'active' if active_page == 'dashboard' else '' }}">
+                🏠 Dashboard
+            </a>
+
+            <a href="{{ url_for('upload_media_page') }}"
+               class="{{ 'active' if active_page == 'upload' else '' }}">
+                📤 Upload Media
+            </a>
+
+            <a href="{{ url_for('analysis_history_page') }}"
+               class="{{ 'active' if active_page == 'history' else '' }}">
+                📊 Analysis History
+                <span class="soon">Soon</span>
+            </a>
+
+            <a href="{{ url_for('report_page') }}"
+               class="{{ 'active' if active_page == 'report' else '' }}">
+                📄 Report
+                <span class="soon">Soon</span>
+            </a>
+
+            <div class="sidebar-title">SECURITY TOOLS</div>
+
+            <a href="{{ url_for('encryption_page') }}"
+               class="{{ 'active' if active_page == 'encryption' else '' }}">
+                🔐 Encryption
+            </a>
+
+            <a href="{{ url_for('decryption_page') }}"
+               class="{{ 'active' if active_page == 'decryption' else '' }}">
+                🔓 Decryption
+            </a>
+
+            <div class="sidebar-title">ACCOUNT</div>
+
+            <a href="{{ url_for('profile_page') }}"
+               class="{{ 'active' if active_page == 'profile' else '' }}">
+                👤 Profile
+            </a>
+            <a href="{{ url_for('ai_scanner_page') }}"
+               class="{{ 'active' if active_page == 'scanner' else '' }}">
+               🧠 AI Image Scanner
+            <span class="soon">AI</span>
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                🚪 Logout
+            </a>
+
+        </nav>
+
+        <div class="premium-box">
+            <h3>👑 Premium Features</h3>
+            <p>Unlock more security features.</p>
+            <span>COMING SOON</span>
+        </div>
+
+        <div class="sidebar-footer">
+            😈 Evil.AI Version 1.0
+            <small>Secure. Intelligent. Private.</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN AREA -->
+
+    <div class="main-area">
+
+        <!-- TOP HEADER -->
+
+        <header class="topbar">
+
+            <button class="menu-button"
+                    onclick="toggleSidebar()">
+                ☰
+            </button>
+
+            <div class="topbar-right">
+
+                <button class="theme-button"
+                        onclick="toggleTheme()">
+                    ☀️ / 🌙
+                </button>
+
+                <div class="profile-menu-wrap">
+
+                    <button class="profile-trigger"
+                            onclick="toggleProfileMenu()">
+
+                        {% if user is defined and user and user["profile_photo"] is defined and user["profile_photo"] %}
+
+                            <img
+                            src="{{ url_for('static', filename='profile_pics/' + user['profile_photo']) }}"
+                            class="top-avatar"
+                            alt="Profile">
+
+                        {% else %}
+
+                            <span class="default-avatar">👤</span>
+
+                        {% endif %}
+
+                        <span>{{ user["name"] if user is defined and user and user["name"] is defined else "User" }}</span>
+                        <span>⌄</span>
+
+                    </button>
+
+                    <div class="profile-dropdown" id="profileDropdown">
+
+                        <div class="dropdown-user">
+                            <strong>{{ user["name"] }}</strong>
+                            <small>{{ user["email"] }}</small>
+                        </div>
+
+                        <a href="{{ url_for('profile_page') }}">
+                            📸 Change Profile Photo
+                        </a>
+
+                        <a href="{{ url_for('profile_page') }}">
+                            ⚙️ Account Settings
+                        </a>
+
+                        <a href="{{ url_for('logout') }}">
+                            🚪 Logout
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <main class="page-content">
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert-message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+
+        <footer class="main-footer">
+            🔒 © 2026 Evil.AI | Your Privacy, Our Priority.
+        </footer>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

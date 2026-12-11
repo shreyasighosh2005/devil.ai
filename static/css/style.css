@@ -1,0 +1,46 @@
+
+/* EVIL.AI CLICKABLE STATISTICS */
+
+.stat-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.stat-card {
+    transition: all .3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-7px);
+    border-color: #a855f7;
+    box-shadow: 0 0 25px rgba(139, 50, 255, .35);
+}
+
+.stat-card:active {
+    transform: scale(.97);
+}
+
+.stat-card h2 {
+    color: #bb86ff;
+    font-size: 29px;
+}
+
+.stat-card small {
+    color: #aaa0c2;
+}
+
+.records-box {
+    transition: .3s ease;
+}
+
+.records-table tbody tr {
+    transition: background .25s ease;
+}
+
+.records-table tbody tr:hover {
+    background: rgba(135, 55, 255, .15);
+}

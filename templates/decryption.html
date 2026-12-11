@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Devil.AI | Decryption</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+<div class="devil-watermark">😈</div>
+
+<div class="app-layout">
+
+    <!-- LEFT SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a href="/dashboard" class="brand">
+            <div class="brand-icon">😈</div>
+
+            <div>
+                <h2>Devil<span>.AI</span></h2>
+                <small>Secure Your Media</small>
+            </div>
+        </a>
+
+        <div class="sidebar-title">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/dashboard">🏠 Dashboard</a>
+
+            <a href="/upload-media">📤 Upload Media</a>
+
+            <a href="/analysis-history">
+                📊 Analysis History
+                <span class="soon">Soon</span>
+            </a>
+
+            <a href="/report">
+                📄 Report
+                <span class="soon">Soon</span>
+            </a>
+
+            <div class="sidebar-title">SECURITY TOOLS</div>
+
+            <a href="/encryption">🔐 Encryption</a>
+
+            <a href="/decryption" class="active">
+                🔓 Decryption
+            </a>
+
+            <div class="sidebar-title">ACCOUNT</div>
+
+            <a href="/profile">👤 Profile</a>
+
+            <a href="/logout">🚪 Logout</a>
+
+        </nav>
+
+        <div class="premium-box">
+            <h3>👑 Premium Features</h3>
+            <p>Unlock more security features.</p>
+            <span>COMING SOON</span>
+        </div>
+
+        <div class="sidebar-footer">
+            😈 Devil.AI Version 1.0
+            <small>Secure. Intelligent. Private.</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN AREA -->
+
+    <div class="main-area">
+
+        <!-- TOP HEADER -->
+
+        <header class="topbar">
+
+            <button class="menu-button"
+                    onclick="toggleSidebar()">
+                ☰
+            </button>
+
+            <div class="topbar-right">
+
+                <button class="theme-button"
+                        onclick="toggleTheme()">
+                    ☀️ / 🌙
+                </button>
+
+                <div class="profile-menu-wrap">
+
+                    <button class="profile-trigger"
+                            onclick="toggleProfileMenu()">
+
+                        <img
+                            src="{{ url_for('static', filename='profile_pics/' + user.profile_pic) if user.profile_pic else url_for('static', filename='images/default.png') }}"
+                            class="top-avatar"
+                            alt="Profile">
+
+                        <span>DEVIL</span>
+                        <span>⌄</span>
+
+                    </button>
+
+                    <div class="profile-dropdown"
+                         id="profileDropdown">
+
+                        <div class="dropdown-user">
+                            <strong>{{ user.name }}</strong>
+                            <small>{{ user.email }}</small>
+                        </div>
+
+                        <a href="/profile">
+                            📸 Change Profile Photo
+                        </a>
+
+                        <a href="/profile">
+                            ⚙️ Account Settings
+                        </a>
+
+                        <a href="/logout">
+                            🚪 Logout
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <main class="page-content">
+
+            <h1 class="page-title">
+                🔓 Image Decryption
+            </h1>
+
+            <p class="page-description">
+                Restore your encrypted image using your secret password.
+            </p>
+
+
+            <!-- DECRYPTION PANEL -->
+
+            <div class="form-panel">
+
+                <div class="panel-title">
+
+                    <h2>🔓 Decrypt Your Image</h2>
+
+                    <p>
+                        Upload your encrypted .enc file and enter
+                        your password to recover the original image.
+                    </p>
+
+                </div>
+
+
+                <form action="/decrypt"
+                      method="POST"
+                      enctype="multipart/form-data">
+
+
+                    <!-- FILE UPLOAD -->
+
+                    <label>Select Encrypted File</label>
+
+                    <div class="file-upload-box">
+
+                        <div class="upload-symbol">🔐</div>
+
+                        <p>Drop your encrypted file here</p>
+
+                        <p>or choose a file</p>
+
+                        <input
+                            type="file"
+                            name="encrypted_file"
+                            id="encryptedFile"
+                            accept=".enc"
+                            required
+                        >
+
+                        <label for="encryptedFile"
+                               class="choose-file">
+                            📁 Choose Encrypted File
+                        </label>
+
+                        <p id="encryptedFileName"
+                           class="file-name">
+                            No file selected
+                        </p>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <label>Decryption Password</label>
+
+                    <div class="password-input">
+
+                        <input
+                            type="password"
+                            name="decryption_password"
+                            id="decryptionPassword"
+                            placeholder="Enter your original password"
+                            minlength="6"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            onclick="togglePassword('decryptionPassword', this)">
+                            👁
+                        </button>
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+
+                    <button type="submit"
+                            class="action-btn full-btn">
+                        🔓 Decrypt Image
+                    </button>
+
+                </form>
+
+            </div>
+
+        </main>
+
+
+        <!-- FOOTER -->
+
+        <footer class="main-footer">
+            🔒 © 2026 Devil.AI | Your Privacy, Our Priority.
+        </footer>
+
+    </div>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+
+<!-- FILE NAME DISPLAY -->
+
+<script>
+
+document.getElementById("encryptedFile").addEventListener("change", function() {
+
+    const fileName = this.files.length
+        ? this.files[0].name
+        : "No file selected";
+
+    document.getElementById("encryptedFileName").textContent = fileName;
+
+});
+
+</script>
+
+</body>
+</html>

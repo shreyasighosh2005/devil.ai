@@ -1,0 +1,31 @@
+
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+
+<div class="coming-soon-page">
+
+    <div class="coming-devil">😈</div>
+
+    <span class="welcome-tag">DEVIL.AI FUTURE TECHNOLOGY</span>
+
+    <h1>{{ feature_name }}</h1>
+
+    <h2>Coming Soon!</h2>
+
+    <p>
+        We are developing something powerful for you.
+        Stay tuned for new security features.
+    </p>
+
+    <div class="coming-icons">
+        🧠 🎭 🔐 📊 🎬
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="action-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

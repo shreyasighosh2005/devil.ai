@@ -1,0 +1,79 @@
+
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+
+<h1 class="page-title">🔐 Image Encryption</h1>
+
+<p class="page-description">
+    Protect your image using password-based encryption.
+</p>
+
+<div class="form-panel">
+
+    <div class="panel-title">
+        <h2>🔒 Encrypt Your Image</h2>
+        <p>Your image will be converted into a secure encrypted file.</p>
+    </div>
+
+    <form action="/encrypt"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <label>Select Your Image</label>
+
+        <div class="file-upload-box">
+
+            <div class="upload-symbol">☁️</div>
+
+            <p>Drag and drop your image here</p>
+            <p>or choose a file</p>
+
+            <input
+                type="file"
+                name="image"
+                id="imageFile"
+                accept=".jpg,.jpeg,.png,.webp"
+                required
+            >
+
+            <label for="imageFile" class="choose-file">
+                📁 Choose Image
+            </label>
+
+            <p id="imageFileName" class="file-name">
+                No file selected
+            </p>
+
+        </div>
+
+        <label>Encryption Password</label>
+
+        <div class="password-input">
+
+            <input
+                type="password"
+                name="encryption_password"
+                id="encryptionPassword"
+                placeholder="Enter password (minimum 6 characters)"
+                minlength="6"
+                required
+            >
+
+            <button
+                type="button"
+                onclick="togglePassword('encryptionPassword', this)">
+                👁
+            </button>
+
+        </div>
+
+        <button type="submit" class="action-btn full-btn">
+            🔐 Encrypt Image
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

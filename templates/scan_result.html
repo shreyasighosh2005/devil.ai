@@ -1,0 +1,282 @@
+
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+
+<style>
+.result-wrap {
+    max-width: 920px;
+    margin: auto;
+}
+
+.result-header {
+    text-align: center;
+    padding: 25px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    margin-bottom: 22px;
+}
+
+.result-header h1 {
+    margin: 12px 0;
+    color: #ac6cff;
+}
+
+.result-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.result-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 23px;
+}
+
+.result-card h3 {
+    margin-bottom: 17px;
+}
+
+.score-value {
+    font-size: 31px;
+    font-weight: bold;
+    color: #b374ff;
+    margin: 12px 0;
+}
+
+.score-track {
+    width: 100%;
+    height: 13px;
+    border-radius: 20px;
+    background: var(--panel2);
+    overflow: hidden;
+}
+
+.score-fill {
+    height: 100%;
+    border-radius: 20px;
+}
+
+.heatmap-image {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid #9149ed;
+}
+
+.region-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.region-item {
+    padding: 12px;
+    background: var(--panel2);
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.region-item strong {
+    display: block;
+    margin-top: 7px;
+    color: #b87aff;
+}
+
+.result-disclaimer {
+    background: var(--panel2);
+    padding: 17px;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+.result-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+@media(max-width: 650px) {
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+
+<div class="result-wrap">
+
+    <div class="result-header">
+
+        <div style="font-size:50px;">😈</div>
+
+        <h1>AI Scan Completed!</h1>
+
+        <p>Image: {{ filename }}</p>
+
+        <h2>{{ result }}</h2>
+
+    </div>
+
+
+    <div class="result-grid">
+
+        <div class="result-card">
+
+            <h3>🟢 Likely Real / Human</h3>
+
+            <div class="score-value">
+                {{ real_percent }}%
+            </div>
+
+            <!-- Real Score Bar-->
+                <div class="score-track"
+                     class="score-fill score-fill--real" data-percent="{{real_percent | default(0)}}"> </div>
+                </div>
+
+            <p style="color:var(--muted);margin-top:12px;">
+                Complement of the detector's AI-generated score.
+            </p>
+
+        </div>
+
+
+        <div class="result-card">
+
+            <h3>🔴 AI-Generated Signal</h3>
+
+            <div class="score-value">
+                {{ ai_percent }}%
+            </div>
+
+            <div class="score-track">
+                <div class="score-fill"
+                class="score-fill score-fill--ai" data-percent="{{ai_percent | default(0)}}"> </div>         
+                </div>
+            </div>
+
+            <p style="color:var(--muted);margin-top:12px;">
+                Model-estimated AI-generated probability.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="result-card">
+
+        <h3>🔥 AI Regional Signal Heatmap</h3>
+
+        <img
+            src="{{ url_for('scan_heatmap', scan_id=scan_id) }}"
+            class="heatmap-image"
+            alt="AI regional signal heatmap"
+        >
+
+        <div class="region-list">
+
+            {% for score in region_scores %}
+
+                <div class="region-item">
+
+                    Region {{ loop.index }}
+
+                    <strong>{{ score }}% AI signal</strong>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <p style="color:var(--muted);font-size:11px;margin-top:13px;">
+            Coloured regions show independent crop scores from the detector.
+            They are not pixel-level proof of manipulation.
+        </p>
+
+    </div>
+
+
+    <div class="result-card" style="margin-top:20px;">
+
+        <h3>🛡️ Security Overview</h3>
+
+        <p style="color:var(--muted);font-size:13px;margin-bottom:12px;">
+            Image authenticity result and separate security-check status.
+        </p>
+
+        <div class="region-list">
+
+            <div class="region-item">
+                Likely real
+                <strong>{{ real_percent }}%</strong>
+            </div>
+
+            <div class="region-item">
+                AI-generated signal
+                <strong>{{ ai_percent }}%</strong>
+            </div>
+
+            <div class="region-item">
+                Malware / virus
+                <strong>Not scanned</strong>
+            </div>
+
+            <div class="region-item">
+                File integrity
+                <strong>Not checked</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="result-disclaimer">
+
+        <strong>Important:</strong>
+
+        This AI detector provides an estimated model score, not proof
+        that an image is original or fake. Editing, resizing, compression
+        and new image generators may affect the result. A low AI score
+        does not prove that an image is safe from malware.
+
+    </div>
+
+
+    <div class="result-buttons">
+
+        <a class="action-btn"
+           href="{{ url_for('download_scan_report', scan_id=scan_id) }}">
+            📄 Download Analysis Report
+        </a>
+
+        <a class="action-btn"
+           href="{{ url_for('ai_scanner_page') }}">
+            🔍 Scan Another Image
+        </a>
+
+        <a class="action-btn"
+           href="{{ url_for('dashboard') }}">
+            🏠 Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

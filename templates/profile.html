@@ -1,0 +1,61 @@
+
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+
+<h1 class="page-title">👤 My Profile</h1>
+
+<p class="page-description">
+    Manage your personal account and profile photo.
+</p>
+
+<div class="profile-panel">
+
+    <div class="large-profile">
+
+        {% if user["profile_photo"] %}
+
+            <img
+            src="{{ url_for('static', filename='profile_pics/' + user['profile_photo']) }}"
+            id="profilePreview"
+            alt="Profile Photo">
+
+        {% else %}
+
+            <div class="profile-placeholder"
+                 id="profilePlaceholder">
+                👤
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <h2>{{ user["name"] }}</h2>
+
+    <p>{{ user["email"] }}</p>
+
+    <form action="{{ url_for('profile_page') }}"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <label>Change Profile Photo</label>
+
+        <input
+            type="file"
+            id="profilePhoto"
+            name="profile_photo"
+            accept=".jpg,.jpeg,.png,.webp"
+            required
+            onchange="previewProfilePhoto(this)"
+        >
+
+        <button type="submit" class="action-btn">
+            📸 Save Profile Photo
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

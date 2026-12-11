@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Devil.AI | Secure Your Media</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo">
+        <div class="logo-icon">😈</div>
+        <div>
+            <h1>Devil<span>.AI</span></h1>
+            <p>Secure Your Media, Secure Your Identity</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#home">⌂ Home</a>
+        <a href="#features">✦ Features</a>
+        <a href="#subscription">👑 Subscription
+            <small>Coming Soon</small>
+        </a>
+        <a href="#otp">✉ OTP
+            <small>Coming Soon</small>
+        </a>
+    </nav>
+
+    <button class="theme-btn" onclick="toggleTheme()">
+        ☀️ / 🌙
+    </button>
+
+</header>
+
+
+<main id="home">
+
+<section class="hero-section">
+
+    <div class="hero-left">
+
+        <div class="slider">
+
+            <div class="slide active">
+                <span class="tag">WELCOME TO DEVIL.AI</span>
+                <h2>Secure Your Digital <span>World</span></h2>
+                <p>
+                    Intelligent Multimedia Security and
+                    Privacy Platform.
+                </p>
+            </div>
+
+            <div class="slide">
+                <span class="tag">ADVANCED PROTECTION</span>
+                <h2>Protect Your <span>Privacy</span></h2>
+                <p>
+                    Encrypt your images and protect
+                    your personal digital information.
+                </p>
+            </div>
+
+            <div class="slide">
+                <span class="tag">SMART SECURITY</span>
+                <h2>Experience the Power of <span>AI</span></h2>
+                <p>
+                    Discover intelligent security,
+                    multimedia protection and more.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="hero-buttons">
+
+            <button class="primary-btn"
+                    onclick="showRegister()">
+                ✨ Try Free Trial →
+            </button>
+
+            <button class="secondary-btn"
+                    onclick="showComingSoon()">
+                👑 Subscribe Now
+                <small>Coming Soon</small>
+            </button>
+
+        </div>
+
+        <div class="feature-cards" id="features">
+
+            <div class="feature-card">
+                <h2>🛡️</h2>
+                <h3>Advanced Security</h3>
+                <p>Keep your data safe with protection.</p>
+            </div>
+
+            <div class="feature-card">
+                <h2>⚡</h2>
+                <h3>Fast & Reliable</h3>
+                <p>Quick encryption and decryption.</p>
+            </div>
+
+            <div class="feature-card">
+                <h2>🖼️</h2>
+                <h3>Multi-Format</h3>
+                <p>Images, videos, audio and more.</p>
+            </div>
+
+            <div class="feature-card">
+                <h2>👥</h2>
+                <h3>Easy to Use</h3>
+                <p>Simple and beautiful interface.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOGIN AND REGISTER PANEL -->
+
+    <div class="auth-card">
+
+        <div class="auth-logo">
+            <span>😈</span>
+            <h2>Devil<span>.AI</span></h2>
+        </div>
+
+        <!-- LOGIN FORM -->
+
+        <div id="loginBox">
+
+            <h3>Login to Your Account</h3>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="flash-message">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('login') }}"
+                  method="POST">
+
+                <div class="input-box">
+                    <span>✉️</span>
+                    <input type="email"
+                           name="email"
+                           placeholder="Email Address"
+                           required>
+                </div>
+
+                <div class="input-box">
+                    <span>🔒</span>
+                    <input type="password"
+                           id="loginPassword"
+                           name="password"
+                           placeholder="Password"
+                           required>
+
+                    <button type="button"
+                            class="eye-btn"
+                            onclick="togglePassword('loginPassword', this)">
+                        👁
+                    </button>
+                </div>
+
+                <div class="remember-row">
+                    <label>
+                        <input type="checkbox" name="remember">
+                        Remember me
+                    </label>
+
+                    <a href="#" onclick="showComingSoon(); return false;">
+                        Forgot Password?
+                    </a>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login →
+                </button>
+
+            </form>
+
+            <div class="or-line">OR</div>
+
+            <button class="otp-btn" onclick="showComingSoon()">
+                🛡️ Login with OTP
+                <span>Coming Soon</span>
+            </button>
+
+            <p class="switch-text">
+                Don't have an account?
+                <a href="#" onclick="showRegister(); return false;">
+                    Register here
+                </a>
+            </p>
+
+        </div>
+
+
+        <!-- REGISTER FORM -->
+
+        <div id="registerBox" style="display:none;">
+
+            <h3>Create Your Account</h3>
+
+            <form action="{{ url_for('register') }}"
+                  method="POST">
+
+                <div class="input-box">
+                    <span>👤</span>
+                    <input type="text"
+                           name="name"
+                           placeholder="Full Name"
+                           required>
+                </div>
+
+                <div class="input-box">
+                    <span>✉️</span>
+                    <input type="email"
+                           name="email"
+                           placeholder="Email Address"
+                           required>
+                </div>
+
+                <div class="input-box">
+                    <span>🔒</span>
+                    <input type="password"
+                           id="regPassword"
+                           name="password"
+                           placeholder="Create Password"
+                           minlength="6"
+                           required>
+
+                    <button type="button"
+                            class="eye-btn"
+                            onclick="togglePassword('regPassword', this)">
+                        👁
+                    </button>
+                </div>
+
+                <div class="input-box">
+                    <span>🔐</span>
+                    <input type="password"
+                           id="confirmPassword"
+                           name="confirm_password"
+                           placeholder="Confirm Password"
+                           minlength="6"
+                           required>
+
+                    <button type="button"
+                            class="eye-btn"
+                            onclick="togglePassword('confirmPassword', this)">
+                        👁
+                    </button>
+                </div>
+
+                <p class="password-note">
+                    Minimum 6 characters. All character types allowed.
+                </p>
+
+                <button type="submit" class="login-btn">
+                    Create Account →
+                </button>
+
+            </form>
+
+            <p class="switch-text">
+                Already have an account?
+                <a href="#" onclick="showLogin(); return false;">
+                    Login here
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- NEW FEATURES -->
+
+<section class="new-features" id="subscription">
+
+    <div>
+        <h2>⭐ New Features Coming Soon!</h2>
+        <p>Stay tuned for more powerful features.</p>
+    </div>
+
+    <div class="new-feature">🧠<p>AI Analysis</p></div>
+    <div class="new-feature">🎭<p>Deepfake Detection</p></div>
+    <div class="new-feature">🔐<p>Steganography</p></div>
+    <div class="new-feature">🎬<p>Video Security</p></div>
+    <div class="new-feature">🎵<p>Audio Security</p></div>
+
+</section>
+
+</main>
+
+
+<footer>
+    🔒 © 2026 Devil.AI | Secure. Intelligent. Private.
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+
+</body>
+</html>
